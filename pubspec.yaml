@@ -1,0 +1,55 @@
+name: bloom22_new
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # واجهة المستخدم والخطوط
+  cupertino_icons: ^1.0.8
+  google_fonts: ^4.0.4
+  provider: ^6.1.2
+
+  # قواعد البيانات
+  sqflite: ^2.3.0
+  path: ^1.9.0
+  shared_preferences: ^2.3.2
+  bcrypt: ^1.1.3  # لتشفير كلمات المرور
+
+  # الصوت والكلام
+  flutter_tts: ^3.7.0
+  speech_to_text: ^7.3.0
+
+  # شات OpenAI
+  openai: ^1.0.0
+  flutter_chat_ui: ^1.6.12
+  flutter_chat_types: ^3.6.2
+
+  # المؤشرات والمخططات
+  percent_indicator: ^4.2.3
+  fl_chart: ^0.65.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.10.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+    - assets/images/girl.png
+    - assets/images/boy.png
+    - assets/images/Bloom.png
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/Bloom.png"
