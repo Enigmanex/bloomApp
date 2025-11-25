@@ -12,8 +12,6 @@ import '../data/models/suggestion.dart';
 import 'package:http/http.dart' as http;
 import '../data/constants/saudi_psychiatrists.dart';
 
-const String openAiApiKey = "***REMOVED***proj-Wb_ukrD5cTI7ZIZV0-_xLd37_5zoHY6PJI-kPqhpW0uShgxaSNXGcMRJ4TLdKBncFb1aOUTg9vT3BlbkFJRDzJNiSLEBEPe4jrNFE2O2jCAC6lBMQlgbByiI-sPWNiXlhy59_YDv5gAOt3Z5a5v5vR2TMewA";
-
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
 
@@ -56,7 +54,7 @@ class _ChatScreenState extends State<ChatScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final args =
-    ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     user = args['user'];
     _loadConversations();
 
@@ -76,7 +74,7 @@ class _ChatScreenState extends State<ChatScreen> {
         userId: user.id,
         sender: 'bot',
         message:
-        "مرحباً ${user.nickname} \nأنا بلوم، رفيقك الافتراضي.\nكيف كان يومك اليوم؟",
+            "مرحباً ${user.nickname} \nأنا بلوم، رفيقك الافتراضي.\nكيف كان يومك اليوم؟",
         timestamp: DateTime.now().toIso8601String(),
       );
 
@@ -104,22 +102,57 @@ class _ChatScreenState extends State<ChatScreen> {
 
     // 🔴 الكلمات الطارئة - تتطلب تدخل فوري
     final emergencyKeywords = [
-      'انتحار', 'suicide', 'قتل نفسي', 'أموت', 'اريد الموت',
-      'أقتل نفسي', 'لا أريد العيش', 'تعبت من الحياة',
-      'مستحيل استمر', 'خلصت', 'نهايتي', 'افضل اموت',
-      'want to die', 'kill myself', 'end my life',
-      'better off dead', 'لا فائدة', 'لا أطيق', 'انتحاري',
-      'مش عايز اعيش', 'بموت', 'روحي رايحة'
+      'انتحار',
+      'suicide',
+      'قتل نفسي',
+      'أموت',
+      'اريد الموت',
+      'أقتل نفسي',
+      'لا أريد العيش',
+      'تعبت من الحياة',
+      'مستحيل استمر',
+      'خلصت',
+      'نهايتي',
+      'افضل اموت',
+      'want to die',
+      'kill myself',
+      'end my life',
+      'better off dead',
+      'لا فائدة',
+      'لا أطيق',
+      'انتحاري',
+      'مش عايز اعيش',
+      'بموت',
+      'روحي رايحة',
     ];
 
     // 🟡 الكلمات الخطيرة - تحتاج مراقبة
     final highRiskKeywords = [
-      'يأس', 'hopeless', 'لا أمل', 'مستحيل', 'يائس',
-      'تعبت', 'انهيار', 'انهارت', 'أفكار سلبية',
-      'أفكار مظلمة', 'dark thoughts', 'لا أحد يفهم',
-      'وحيد', 'alone', 'معزول', 'لا أحد يساعدني',
-      'ضائع', 'مكتئب', 'اكتئاب', 'depressed', 'depression',
-      'أعاني', 'معاناة', 'ألم نفسي', 'وجع قلبي'
+      'يأس',
+      'hopeless',
+      'لا أمل',
+      'مستحيل',
+      'يائس',
+      'تعبت',
+      'انهيار',
+      'انهارت',
+      'أفكار سلبية',
+      'أفكار مظلمة',
+      'dark thoughts',
+      'لا أحد يفهم',
+      'وحيد',
+      'alone',
+      'معزول',
+      'لا أحد يساعدني',
+      'ضائع',
+      'مكتئب',
+      'اكتئاب',
+      'depressed',
+      'depression',
+      'أعاني',
+      'معاناة',
+      'ألم نفسي',
+      'وجع قلبي',
     ];
 
     // 🔴 حالة طارئة
@@ -133,13 +166,24 @@ class _ChatScreenState extends State<ChatScreen> {
     }
 
     // التصنيف العادي
-    if (lower.contains('سعيد') || lower.contains('happy') || lower.contains('فرح') || lower.contains('good')) {
+    if (lower.contains('سعيد') ||
+        lower.contains('happy') ||
+        lower.contains('فرح') ||
+        lower.contains('good')) {
       return 'Happy';
-    } else if (lower.contains('حزين') || lower.contains('sad') || lower.contains('حزن') || lower.contains('تعيس')) {
+    } else if (lower.contains('حزين') ||
+        lower.contains('sad') ||
+        lower.contains('حزن') ||
+        lower.contains('تعيس')) {
       return 'Sad';
-    } else if (lower.contains('متوتر') || lower.contains('stressed') || lower.contains('قلق') || lower.contains('anxious')) {
+    } else if (lower.contains('متوتر') ||
+        lower.contains('stressed') ||
+        lower.contains('قلق') ||
+        lower.contains('anxious')) {
       return 'Stressed';
-    } else if (lower.contains('متحمس') || lower.contains('excited') || lower.contains('فرحان')) {
+    } else if (lower.contains('متحمس') ||
+        lower.contains('excited') ||
+        lower.contains('فرحان')) {
       return 'Excited';
     } else {
       return 'Neutral';
@@ -159,33 +203,35 @@ class _ChatScreenState extends State<ChatScreen> {
 
   // ✅ التحقق إذا ممكن إرسال اقتراح
   bool _canSendSuggestion() {
-  // ⏳ إذا آخر اقتراح أُرسل قبل أقل من 5 دقائق → لا ترسل اقتراح جديد
-  if (_lastSuggestionTime != null) {
-    final difference = DateTime.now().difference(_lastSuggestionTime!);
-    if (difference.inMinutes < 5) return false;
+    // ⏳ إذا آخر اقتراح أُرسل قبل أقل من 5 دقائق → لا ترسل اقتراح جديد
+    if (_lastSuggestionTime != null) {
+      final difference = DateTime.now().difference(_lastSuggestionTime!);
+      if (difference.inMinutes < 5) return false;
+    }
+
+    return true; // مسموح
   }
 
-  return true; // مسموح
-}
-
-
   // ✅ إرسال اقتراح للمستخدم
-  Future<void> _sendSuggestionToUser(String mood, {bool isDirectRequest = false}) async {
+  Future<void> _sendSuggestionToUser(
+    String mood, {
+    bool isDirectRequest = false,
+  }) async {
     if (!_canSendSuggestion() && !isDirectRequest) return;
 
     final suggestionText = await _getSuggestionFromDB(mood);
     if (suggestionText == null) return;
 
-  // لا نعيد نفس الاقتراح في نفس اليوم (إلا إذا المستخدم طلب مباشرة) //
-   final today = DateTime.now().toIso8601String().split('T')[0];
-   if (!isDirectRequest &&
-       _lastSuggestionText != null &&
-       _lastSuggestionDate == today &&
-       _lastSuggestionText == suggestionText) {
-       // نفس الاقتراح تم إرساله لليوم بالفعل
-     return;
-   }
-    
+    // لا نعيد نفس الاقتراح في نفس اليوم (إلا إذا المستخدم طلب مباشرة) //
+    final today = DateTime.now().toIso8601String().split('T')[0];
+    if (!isDirectRequest &&
+        _lastSuggestionText != null &&
+        _lastSuggestionDate == today &&
+        _lastSuggestionText == suggestionText) {
+      // نفس الاقتراح تم إرساله لليوم بالفعل
+      return;
+    }
+
     final suggestionMessage = Conversation(
       userId: user.id,
       message: "💡 *اقتراح لك:*\n$suggestionText",
@@ -216,8 +262,7 @@ class _ChatScreenState extends State<ChatScreen> {
     // تحديث التتبع
     _lastSuggestionTime = DateTime.now();
     _lastSuggestionText = suggestionText;
-    _lastSuggestionDate = today;  // ← NEW
-
+    _lastSuggestionDate = today; // ← NEW
   }
 
   // ✅ فحص إذا مر أسبوعين مزاج سيء
@@ -230,12 +275,15 @@ class _ChatScreenState extends State<ChatScreen> {
       final lastTwoWeeks = userMoods.reversed.take(14).toList();
 
       // نحسب عدد الأيام السيئة
-      final badMoodDays = lastTwoWeeks.where((mood) =>
-      mood.mood == 'Sad' ||
-          mood.mood == 'Stressed' ||
-          mood.mood == 'HIGH_RISK' ||
-          mood.mood == 'EMERGENCY'
-      ).length;
+      final badMoodDays = lastTwoWeeks
+          .where(
+            (mood) =>
+                mood.mood == 'Sad' ||
+                mood.mood == 'Stressed' ||
+                mood.mood == 'HIGH_RISK' ||
+                mood.mood == 'EMERGENCY',
+          )
+          .length;
 
       // إذا 70% من الأيام سيئة (10 أيام من 14)
       return badMoodDays >= 10;
@@ -254,7 +302,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
     final doctorMessage = Conversation(
       userId: user.id,
-      message: '''
+      message:
+          '''
 📊 *ملاحظة مهمة:* 
 من خلال متابعة حالتك خلال الأسبوعين الماضيين، أرى أنك تمر بفترة صعبة مستمرة.
 
@@ -293,7 +342,8 @@ $doctorSuggestion
   Future<void> handleEmergencyResponse(String userMessage) async {
     final emergencyMessage = Conversation(
       userId: user.id,
-      message: '''
+      message:
+          '''
 🚨 أتفهم أنك تمر بوقت صعب جداً. 
 أنت لست وحدك، وهناك مساعدة متاحة لك.
 
@@ -382,9 +432,12 @@ ${_getTopPsychiatrists()}
   // ✅ الحصول على قائمة الأطباء (للطوارئ فقط)
   String _getTopPsychiatrists() {
     final topDoctors = SaudiPsychiatrists.psychiatrists.take(3);
-    return topDoctors.map((doctor) =>
-    '• **${doctor['name']}** - ${doctor['specialty']}\n  📍 ${doctor['location']} - 📞 ${doctor['phone']}'
-    ).join('\n\n');
+    return topDoctors
+        .map(
+          (doctor) =>
+              '• **${doctor['name']}** - ${doctor['specialty']}\n  📍 ${doctor['location']} - 📞 ${doctor['phone']}',
+        )
+        .join('\n\n');
   }
 
   // ✅ فحص الأنماط طويلة المدى
@@ -395,13 +448,18 @@ ${_getTopPsychiatrists()}
       if (userMoods.length < 7) return;
 
       final recentMoods = userMoods.reversed.take(30).toList();
-      final sadDays = recentMoods.where((mood) =>
-      mood.mood == 'Sad' || mood.mood == 'HIGH_RISK' || mood.mood == 'Stressed'
-      ).length;
+      final sadDays = recentMoods
+          .where(
+            (mood) =>
+                mood.mood == 'Sad' ||
+                mood.mood == 'HIGH_RISK' ||
+                mood.mood == 'Stressed',
+          )
+          .length;
 
-      final emergencyDays = recentMoods.where((mood) =>
-      mood.mood == 'EMERGENCY'
-      ).length;
+      final emergencyDays = recentMoods
+          .where((mood) => mood.mood == 'EMERGENCY')
+          .length;
 
       if (emergencyDays > 0) {
         await _followUpOnEmergency();
@@ -444,9 +502,9 @@ ${_getTopPsychiatrists()}
           {
             "role": "system",
             "content":
-            "أنت مساعد ذكي وصديق نفسي. إذا كتب المستخدم بالعربية، رد بالعربية الفصحى. إذا كتب بالإنجليزية، رد بالإنجليزية. لا تستخدم رموز أو طلاسم."
+                "أنت مساعد ذكي وصديق نفسي. إذا كتب المستخدم بالعربية، رد بالعربية الفصحى. إذا كتب بالإنجليزية، رد بالإنجليزية. لا تستخدم رموز أو طلاسم.",
           },
-          {"role": "user", "content": prompt}
+          {"role": "user", "content": prompt},
         ],
         "temperature": 0.6,
       }),
@@ -533,8 +591,10 @@ ${_getTopPsychiatrists()}
       _negativeMessageCount = 0;
     }
     // 3. طلب مباشر من المستخدم
-    else if (text.contains('اقتراح') || text.contains('suggestion') ||
-        text.contains('نصيحة') || text.contains('advice')) {
+    else if (text.contains('اقتراح') ||
+        text.contains('suggestion') ||
+        text.contains('نصيحة') ||
+        text.contains('advice')) {
       shouldSendSuggestion = true;
     }
 
@@ -571,9 +631,9 @@ ${_getTopPsychiatrists()}
   // 🎤 بدء التسجيل مع كشف اللغة
   Future<void> _startListening() async {
     if (!_speechAvailable) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("الميكروفون غير متاح")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("الميكروفون غير متاح")));
       return;
     }
 
@@ -711,4 +771,3 @@ ${_getTopPsychiatrists()}
     );
   }
 }
-
